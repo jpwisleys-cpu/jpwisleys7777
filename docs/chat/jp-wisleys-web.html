@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ JP Wisleys</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700&display=swap" rel="stylesheet">
+<style>
+#jp-hero{--txt:#fff;--sub:#c5cada;position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#05060a;color:var(--txt);font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:#05060a}
+#jp-hero *{box-sizing:border-box;margin:0;padding:0}
+#jp-hero a{color:inherit;text-decoration:none}
+#jp-hero a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+
+/* cuadrícula */
+#jp-hero .grid{position:absolute;inset:-30px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:40px;padding:0 4vw;will-change:transform}
+#jp-hero .tile{border-radius:24px;background:var(--bg);background-size:cover;background-position:center;position:relative;overflow:hidden;animation:jp-in 1s ease-out backwards;animation-delay:calc(var(--i)*80ms)}
+#jp-hero .tile::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at var(--c),transparent 0 9px,rgba(255,255,255,.09) 10px 11px)}
+#jp-hero .tile.foto::after{display:none}
+#jp-hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,6,10,.35),rgba(5,6,10,.75))}
+
+/* luces líquidas */
+#jp-hero .blob{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.3;mix-blend-mode:screen;pointer-events:none;animation:jp-float 20s ease-in-out infinite alternate}
+
+/* vidrio */
+#jp-hero .glass{position:relative;background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,0,0,.4)}
+#jp-hero .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.18),transparent 70%)}
+
+#jp-hero nav{position:absolute;z-index:3;top:16px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 24px;border-radius:99px}
+#jp-hero .logo{font:700 16px Syne,sans-serif;white-space:nowrap}
+#jp-hero .links{display:flex;gap:32px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#jp-hero .btn{display:inline-block;padding:12px 22px;border-radius:99px;font-size:13px;font-weight:600;background:linear-gradient(120deg,#22d3ee,#8b5cf6);color:#05060a;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+#jp-hero .btn:hover{transform:scale(1.05)}
+
+#jp-hero h1{position:absolute;z-index:2;top:46%;left:0;width:100%;text-align:center;transform:translateY(-50%);font:700 clamp(40px,9vw,170px)/1 Syne,sans-serif;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.5);animation:jp-up 1s .3s ease-out backwards}
+#jp-hero .card{position:absolute;z-index:2;left:max(16px,4vw);bottom:max(16px,4vh);max-width:390px;padding:22px 24px;border-radius:24px;animation:jp-up 1s .6s ease-out backwards}
+#jp-hero .card p{font-size:16px;line-height:1.55;color:var(--sub)}
+#jp-hero .card strong{color:var(--txt)}
+#jp-hero .card .meta{margin-bottom:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+#jp-hero .card .btn{margin-top:16px}
+
+@keyframes jp-in{from{opacity:0;transform:scale(1.08)}}
+@keyframes jp-up{from{opacity:0;translate:0 20px;filter:blur(10px)}}
+@keyframes jp-float{to{transform:translate(14vw,10vh) scale(1.25)}}
+
+@media (max-width:720px){
+ #jp-hero .grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:16px;inset:-10px;padding:0}
+ #jp-hero .links{display:none}
+ #jp-hero h1{font-size:10.5vw;top:42%}
+ #jp-hero .card{right:16px}
+}
+@media (prefers-reduced-motion:reduce){#jp-hero *{animation:none!important;transition:none!important}}
+
+/* ===== páginas ===== */
+html{background:#05060a}
+.view{display:none}.view.on{display:block;animation:jp-page .5s ease-out}
+@keyframes jp-page{from{opacity:0;translate:0 24px;filter:blur(8px)}}
+#top{position:fixed;z-index:10;top:16px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 24px;border-radius:99px;color:#fff;font-family:Inter,system-ui,sans-serif}
+#top a,.site a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+.glass{background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,0,0,.4)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.18),transparent 70%)}
+#top .logo{font:700 16px Syne,sans-serif;white-space:nowrap}
+#top .links{position:relative;display:flex;gap:6px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#top .links a{position:relative;padding:11px 16px}
+#pill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:.45s cubic-bezier(.3,1.4,.5,1)}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;font-size:13px;font-weight:600;background:linear-gradient(120deg,#22d3ee,#8b5cf6);color:#05060a!important;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.btn:hover{transform:scale(1.05)}
+.site{color:#fff;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ambient i{position:absolute;width:45vmax;height:45vmax;border-radius:50%;filter:blur(110px);opacity:.22;animation:jp-float 22s ease-in-out infinite alternate}
+.wrap{padding:170px clamp(20px,6vw,80px) 80px;min-height:80vh}
+.wrap h2{font:700 clamp(46px,8vw,110px)/1 Syne,sans-serif;margin:0 0 64px}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a7adbd;margin:48px 0 16px}
+.reveal{opacity:0;translate:0 30px;transition:opacity .7s ease-out,translate .7s ease-out;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;translate:0 0}
+
+/* lista de sets */
+#list{margin:0 calc(-1 * clamp(20px,6vw,80px))}
+.row{position:relative;display:flex;align-items:center;gap:12px;padding:28px clamp(20px,6vw,80px);border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer}
+.row b{flex:1;font-weight:500;font-size:clamp(17px,2vw,24px);text-transform:uppercase;transition:translate .25s}
+.row span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a7adbd;border:1px solid rgba(255,255,255,.16);padding:7px 14px;border-radius:99px;transition:.2s}
+.row time{font-size:12px;letter-spacing:.14em;color:#a7adbd;transition:.2s}
+.row img{display:none}
+#glow{position:absolute;left:0;right:0;top:0;height:0;opacity:0;pointer-events:none;background:linear-gradient(100deg,rgba(34,211,238,.85),rgba(139,92,246,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 40px rgba(99,102,241,.45);transition:top .25s ease,height .25s,opacity .2s}
+.row.hot b{translate:8px 0}.row.hot span,.row.hot time{color:#05060a;border-color:rgba(5,6,10,.35)}.row.hot b{color:#05060a}
+#peek{position:fixed;z-index:5;left:63%;top:50%;width:min(320px,26vw);aspect-ratio:3/4;translate:0 -50%;border-radius:24px;overflow:hidden;pointer-events:none;opacity:0;scale:.92;transition:opacity .25s,scale .35s cubic-bezier(.3,1.4,.5,1);border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+#peek.on{opacity:1;scale:1}
+#peek div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .25s}
+#peek div.on{opacity:1}
+
+/* acerca y contacto */
+.text{max-width:580px;font-size:18px;line-height:1.7;color:#a7adbd}.text strong{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{position:relative;padding:12px 20px;border-radius:99px;font-size:13px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.two h2{position:relative;z-index:2;margin:0 -90px 32px 0;font-size:clamp(44px,6.5vw,96px)}
+.photo{aspect-ratio:3/4;border-radius:32px;background:linear-gradient(160deg,#312e81,#0e7490 55%,#05060a);background-size:cover;border:1px solid rgba(255,255,255,.18)}
+.contact{display:grid;gap:12px;max-width:440px;margin-top:32px}
+.contact a,.contact p{position:relative;display:flex;justify-content:space-between;gap:16px;padding:16px 22px;border-radius:20px;margin:0;font-size:14px;transition:translate .25s}
+.contact a:hover{translate:8px 0}.contact small{color:#a7adbd}
+
+/* pie */
+footer{border-top:1px solid rgba(255,255,255,.1)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:56px clamp(20px,6vw,80px);font-size:14px;line-height:1.9}
+.cols .label{margin:0 0 12px}.cols a{display:block}
+.marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.1);padding:24px 0;white-space:nowrap}
+.marquee div{display:inline-flex;animation:jp-marq var(--t,60s) linear infinite}
+.marquee span{font:700 clamp(70px,12vw,190px)/1.1 Syne,sans-serif;padding-right:.5em}
+@keyframes jp-marq{to{transform:translateX(-50%)}}
+
+#fab{display:none}
+@media (max-width:720px){
+ #top .logo{display:none}#top{padding:8px;justify-content:center}#top .links{gap:0;letter-spacing:.08em;font-size:11px;white-space:nowrap}#top .links a{padding:11px 10px}#top .btn{display:none}#fab{display:block;text-decoration:none;font-family:Inter,system-ui,sans-serif;position:fixed;z-index:10;right:16px;bottom:16px}body:has(#v-inicio.on) #fab{display:none}
+ .wrap{padding-top:120px}.two{grid-template-columns:1fr}.two h2{margin-right:0}.cols{grid-template-columns:1fr 1fr}
+ .row{flex-wrap:wrap}.row b{flex-basis:100%}.row img{display:block;width:100%;height:180px;object-fit:cover;border-radius:16px}
+ #peek,#glow{display:none}.row.hot b,.row.hot span,.row.hot time{color:inherit}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0}.marquee{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<nav id="top" class="glass">
+  <a class="logo" href="#inicio">JP WISLEYS</a>
+  <div class="links"><i id="pill"></i><a href="#inicio">Inicio</a><a href="#sets">Sets</a><a href="#acerca">Acerca de</a><a href="#contacto">Contacto</a></div>
+  <a class="btn" href="https://wa.me/573502250669" target="_blank" rel="noopener">Contratar</a>
+</nav>
+<a class="btn" id="fab" href="https://wa.me/573502250669" target="_blank" rel="noopener">WhatsApp</a>
+
+<main class="site">
+<div class="ambient" aria-hidden="true"><i style="background:#7c3aed;top:-10%;left:-10%"></i><i style="background:#2563ff;bottom:-15%;right:0;animation-duration:25s"></i></div>
+
+<div class="view on" id="v-inicio">
+<section id="jp-hero">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="shade"></div>
+  <div class="blob" style="background:#7c3aed;top:-15%;left:-5%"></div>
+  <div class="blob" style="background:#2563ff;bottom:-20%;right:5%;animation-duration:25s"></div>
+  <div class="blob" style="background:#22d3ee;top:20%;right:-15%;animation-duration:18s;opacity:.2"></div>
+
+
+  <h1>JP WISLEYS</h1>
+
+  <div class="card glass">
+    <p class="meta">DJ · Bogotá, Colombia</p>
+    <p><strong>¡Hola! Soy JP Wisleys.</strong> Bienvenido a mi espacio: escucha mis sets y reserva tu fecha.</p>
+    <a class="btn" href="https://wa.me/573502250669?text=Hola%20JP%2C%20quiero%20reservar%20una%20fecha" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+  </div>
+</section>
+</div>
+
+<div class="view" id="v-sets">
+  <section class="wrap">
+    <h2>Sets</h2>
+    <div id="list"><i id="glow"></i></div>
+  </section>
+  <div id="peek" aria-hidden="true"><div></div><div></div></div>
+</div>
+
+<div class="view" id="v-acerca">
+  <section class="wrap">
+    <h2>Acerca de</h2>
+    <p class="text reveal"><strong>JP Wisleys</strong> es DJ en Bogotá, Colombia.</p>
+    <p class="text reveal">[Escribe aquí tu biografía: cómo empezaste, tu estilo y qué viven las personas en tus eventos.]</p>
+    <p class="label reveal">Eventos destacados</p>
+    <p class="text reveal">[Por completar]</p>
+    <p class="label reveal">Servicios</p>
+    <div class="chips"><span class="glass reveal">[Servicio 1]</span><span class="glass reveal" style="--d:.1s">[Servicio 2]</span><span class="glass reveal" style="--d:.2s">[Servicio 3]</span></div>
+  </section>
+</div>
+
+<div class="view" id="v-contacto">
+  <section class="wrap two">
+    <div>
+      <h2>Hagamos sonar<br>tu evento.</h2>
+      <p class="text reveal">Cuéntame la fecha, el lugar y el tipo de evento.</p>
+      <div class="contact">
+        <a class="glass reveal" href="https://wa.me/573502250669" target="_blank" rel="noopener">WhatsApp <small>+57 350 225 0669</small></a>
+        <a class="glass reveal" style="--d:.08s" href="mailto:jpwisleys@gmail.com">Correo <small>jpwisleys@gmail.com</small></a>
+        <a class="glass reveal" style="--d:.16s" href="https://instagram.com/dj.jpwisleys" target="_blank" rel="noopener">Instagram <small>@dj.jpwisleys</small></a>
+        <p class="glass reveal" style="--d:.24s">Facebook <small>JP Wisleys</small></p>
+        <p class="glass reveal" style="--d:.32s">SoundCloud <small>DJ JP Wisleys</small></p>
+        <p class="glass reveal" style="--d:.4s">YouTube <small>DJ JP Wisleys</small></p>
+      </div>
+      <p class="label reveal">Basado en</p>
+      <p class="reveal">Bogotá, Colombia</p>
+    </div>
+    <div class="photo reveal" role="img" aria-label="Espacio para tu foto"></div>
+  </section>
+</div>
+
+<footer hidden>
+  <div class="cols">
+    <div class="reveal"><p class="label">Ubicación</p>Bogotá<br>Colombia</div>
+    <div class="reveal" style="--d:.1s"><p class="label">Navegación</p><a href="#sets">Sets</a><a href="#acerca">Acerca de</a><a href="#contacto">Contacto</a></div>
+    <div class="reveal" style="--d:.2s"><p class="label">Contacto</p><a href="mailto:jpwisleys@gmail.com">jpwisleys@gmail.com</a><a href="https://wa.me/573502250669">+57 350 225 0669</a></div>
+    <div class="reveal" style="--d:.3s"><p class="label">Legal</p>© 2026 JP Wisleys. Todos los derechos reservados.</div>
+  </div>
+  <div class="marquee" aria-label="@jpwisleys"><div aria-hidden="true"><span>@JPWISLEYS</span><span>@JPWISLEYS</span><span>@JPWISLEYS</span><span>@JPWISLEYS</span></div></div>
+</footer>
+</main>
+
+<script>
+(() => {
+  // PON AQUÍ TUS FOTOS (8 rutas o URL). Si una queda vacía, se ve el arte abstracto.
+  const fotos = ["", "", "", "", "", "", "", ""];
+  const colores = [["#1e1b6b","#05060a"],["#7a1040","#14030d"],["#0e5a66","#04121a"],["#4c1d95","#0b0620"],
+                   ["#065f46","#03130f"],["#9a3412","#1a0803"],["#1d4ed8","#060b22"],["#a21caf","#17031a"]];
+  const hero = document.getElementById("jp-hero");
+  const grid = hero.querySelector(".grid");
+
+  colores.forEach(([a,b], i) => {
+    const t = document.createElement("div");
+    t.className = "tile";
+    t.style.setProperty("--i", i);
+    t.style.setProperty("--c", (i % 2 ? "70% 35%" : "30% 65%"));
+    t.style.setProperty("--bg", `linear-gradient(${140 + i*25}deg,${a},${b})`);
+    if (fotos[i]) { t.classList.add("foto"); t.style.backgroundImage = `url("${fotos[i]}")`; }
+    grid.appendChild(t);
+  });
+
+  const quieto = matchMedia("(prefers-reduced-motion: reduce), (max-width: 720px)");
+  let tx = 0, ty = 0, x = 0, y = 0;
+
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    tx = -((e.clientX - r.left) / r.width - .5) * 40;
+    ty = -((e.clientY - r.top) / r.height - .5) * 40;
+  });
+
+  (function loop() {
+    x += (tx - x) * .06;
+    y += (ty - y) * .06;
+    grid.style.transform = quieto.matches ? "none" : `translate3d(${x}px,${y}px,0)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+
+<script>
+(() => {
+  // EDITA TUS SETS. img: ruta de la portada. url: enlace de SoundCloud o YouTube.
+  const sets = [1,2,3,4,5,6].map(n => ({titulo:"Set 0"+n, tags:["Género","Tipo"], año:"2026", img:"", url:""}));
+  const tonos = [["#22d3ee","#1e1b6b"],["#f43f5e","#2b0a3d"],["#34d399","#063b4a"],["#a855f7","#0b1a5c"],["#f59e0b","#4a0d2b"],["#3b82f6","#05060a"]];
+  const portada = (s,i) => s.img || "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${tonos[i%6][0]}"/><stop offset="1" stop-color="${tonos[i%6][1]}"/></linearGradient></defs><rect width="600" height="800" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-opacity=".3">${[60,100,140,180,220].map(r=>`<circle cx="300" cy="400" r="${r}"/>`).join("")}</g></svg>`);
+
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+  const list = $("#list"), glow = $("#glow"), peek = $("#peek"), layers = $$("#peek div");
+  let capa = 0;
+  const salir = () => { glow.style.opacity = 0; peek.classList.remove("on"); $$(".row").forEach(r => r.classList.remove("hot")); };
+
+  sets.forEach((s,i) => {
+    const row = document.createElement(s.url ? "a" : "div");
+    row.className = "row reveal"; row.tabIndex = 0; row.style.setProperty("--d", i*.07+"s");
+    if (s.url) { row.href = s.url; row.target = "_blank"; row.rel = "noopener"; }
+    row.innerHTML = `<img alt="" src='${portada(s,i).replace(/'/g,"%27")}'><b>${s.titulo}</b>${s.tags.map(t=>`<span>${t}</span>`).join("")}<time>${s.año}</time>`;
+    const entrar = () => {
+      $$(".row").forEach(r => r.classList.toggle("hot", r === row));
+      glow.style.cssText = `top:${row.offsetTop}px;height:${row.offsetHeight}px;opacity:1`;
+      capa ^= 1;
+      layers[capa].style.backgroundImage = `url("${portada(s,i).replace(/"/g,"%22")}")`;
+      layers[capa].classList.add("on"); layers[capa^1].classList.remove("on");
+      peek.classList.add("on");
+    };
+    row.addEventListener("mouseenter", entrar); row.addEventListener("focus", entrar); row.addEventListener("blur", salir);
+    list.appendChild(row);
+  });
+  list.style.position = "relative";
+  list.addEventListener("mouseleave", salir);
+  addEventListener("scroll", () => { if (!list.matches(":hover")) salir(); }, {passive:true});
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.1});
+
+  const pill = $("#pill");
+  function mover() {
+    const a = $("#top .links a[aria-current]");
+    if (a) { pill.style.left = a.offsetLeft+"px"; pill.style.width = a.offsetWidth+"px"; }
+  }
+  function ir() {
+    const id = ["sets","acerca","contacto"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
+    salir();
+    $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-"+id));
+    $("footer").hidden = id === "inicio";
+    $$("#top .links a").forEach(a => a.hash === "#"+id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+    mover(); scrollTo(0,0);
+    io.disconnect();
+    $$(".reveal").forEach(el => { el.classList.remove("in"); io.observe(el); });
+    // marquesina a velocidad constante (30 px/s)
+    const m = $(".marquee div");
+    if (m.scrollWidth) m.style.setProperty("--t", m.scrollWidth/2/30+"s");
+  }
+  addEventListener("hashchange", ir); addEventListener("resize", mover);
+  document.fonts.ready.then(mover);
+  ir();
+
+  addEventListener("pointermove", e => $$(".glass").forEach(g => {
+    const q = g.getBoundingClientRect();
+    g.style.setProperty("--mx", e.clientX-q.left+"px"); g.style.setProperty("--my", e.clientY-q.top+"px");
+  }));
+})();
+</script>
+</body>
+</html>
